@@ -16,7 +16,7 @@ namespace IdentityService.Data
                 .HasIndex(u => u.Username)
                 .IsUnique();
 
-            modelBuilder.Entity<User>()
+            modelBuilder.Entity<User>() 
                 .Property(u => u.Role)
                 .HasConversion<string>()
                 .HasMaxLength(20);
