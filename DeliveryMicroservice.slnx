@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="ApiGateway/ApiGateway.csproj" />
+  <Project Path="DeliveryMicroservice.Tests/DeliveryMicroservice.Tests.csproj" />
+  <Project Path="FleetService/FleetService.csproj" />
+  <Project Path="IdentityService/IdentityService.csproj" />
+  <Project Path="MaintenanceService/MaintenanceService.csproj" />
+  <Project Path="ShipmentService/ShipmentService.csproj" />
+</Solution>
