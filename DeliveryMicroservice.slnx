@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/docs/">
+    <File Path="DESIGN.md" />
+  </Folder>
   <Project Path="ApiGateway/ApiGateway.csproj" />
   <Project Path="DeliveryMicroservice.Tests/DeliveryMicroservice.Tests.csproj" />
   <Project Path="FleetService/FleetService.csproj" />
