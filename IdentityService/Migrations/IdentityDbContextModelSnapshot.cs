@@ -45,7 +45,7 @@ namespace IdentityService.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("PartnerApiKeys");
+                    b.ToTable("PartnerApiKeys", (string)null);
                 });
 
             modelBuilder.Entity("IdentityService.Models.User", b =>
@@ -80,7 +80,7 @@ namespace IdentityService.Migrations
                     b.HasIndex("Username")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("IdentityService.Models.PartnerApiKey", b =>
