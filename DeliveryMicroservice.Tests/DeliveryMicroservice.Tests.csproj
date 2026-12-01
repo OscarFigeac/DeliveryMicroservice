@@ -18,7 +18,6 @@
   <ItemGroup>
     <ProjectReference Include="..\FleetService\FleetService.csproj" />
     <ProjectReference Include="..\IdentityService\IdentityService.csproj" />
-    <ProjectReference Include="..\MaintenanceService\MaintenanceService.csproj" />
     <ProjectReference Include="..\ShipmentService\ShipmentService.csproj" />
   </ItemGroup>
 
