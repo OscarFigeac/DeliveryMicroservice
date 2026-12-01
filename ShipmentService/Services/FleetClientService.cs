@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace ShipmentService.Services
 {
-    public class FleetClientService
+    public class FleetClientService : IFleetClientService
     {
         private readonly IHttpClientFactory _httpClientFactory;
         private readonly IHttpContextAccessor _httpContextAccessor;
