@@ -46,7 +46,7 @@ namespace ShipmentService.DTOs
         [Required, MaxLength(250)] string StatusNote
     );
 
-    // internal method to communicate with FleetService over HTTP
+    // internal - to communicate with FleetService over HTTP
     public record ExternalVehicleDto(
         int Id,
         string CarReg,
