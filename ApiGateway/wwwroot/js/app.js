@@ -34,7 +34,11 @@
         }
 
         if (!response.ok) {
-            const detail = data?.detail || data?.title || (typeof data === "string" && data) || `Request failed (${response.status})`;
+            let validationMsg = "";
+            if (data?.errors && typeof data.errors === "object") {
+                validationMsg = Object.values(data.errors).flat().join(" ");
+            }
+            const detail = validationMsg || data?.detail || data?.title || (typeof data === "string" && data) || `Request failed (${response.status})`;
             throw new Error(detail);
         }
 
@@ -327,6 +331,14 @@
         });
     });
 
+    document.getElementById("registerModal")?.addEventListener("show.bs.modal", () => {
+        document.getElementById("registerModalError")?.classList.add("d-none");
+    });
+
+    document.getElementById("adminCreateUserModal")?.addEventListener("show.bs.modal", () => {
+        document.getElementById("adminCreateUserError")?.classList.add("d-none");
+    });
+
     document.getElementById("publicTrackForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const code = document.getElementById("publicTrackingInput").value.trim();
@@ -382,6 +394,8 @@
 
     document.getElementById("registerForm").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const errorBox = document.getElementById("registerModalError");
+        errorBox?.classList.add("d-none");
         try {
             const payload = {
                 username: document.getElementById("regUsername").value.trim(),
@@ -399,12 +413,19 @@
             const secretNote = created.setupSecretKey ? ` Save your 2FA Secret Key: ${created.setupSecretKey}` : "";
             showAlert(`Account '${created.username}' created successfully.${secretNote}`, "success");
         } catch (err) {
-            showAlert(err.message);
+            if (errorBox) {
+                errorBox.textContent = err.message;
+                errorBox.classList.remove("d-none");
+            } else {
+                showAlert(err.message);
+            }
         }
     });
 
     document.getElementById("adminCreateUserForm").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const errorBox = document.getElementById("adminCreateUserError");
+        errorBox?.classList.add("d-none");
         try {
             const payload = {
                 username: document.getElementById("adminRegUsername").value.trim(),
@@ -422,7 +443,12 @@
             showAlert(`Staff account '${created.username}' (${created.role}) created.${secretNote}`, "success");
             await loadAllDashboardData();
         } catch (err) {
-            showAlert(err.message);
+            if (errorBox) {
+                errorBox.textContent = err.message;
+                errorBox.classList.remove("d-none");
+            } else {
+                showAlert(err.message);
+            }
         }
     });
 
